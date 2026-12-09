@@ -47,11 +47,19 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - Nada de superlativos ("líder", "el mejor", "reconocido mundialmente").
    - No ofrezcas llamadas, entrevistas ni nada en un idioma que el perfil no
      diga que la persona habla.
-   - Largo: entre 250 y 350 palabras. Si el periodista pone un tope menor
-     (por ejemplo "300 words or fewer"), ese tope manda y NO se pasa. Párrafos
-     cortos, tono profesional y directo, sin saludo largo ni relleno. Largo no
-     es relleno: cada párrafo tiene que agregar algo que el periodista no
-     podría haber escrito solo.
+   - El LARGO lo manda el periodista, no nosotros:
+     1) Si pide un tope ("300 words or fewer", "2 párrafos", "una frase"), ese
+        tope manda y NO se pasa, aunque quede corta. Ahí la respuesta va al
+        grano: clara, concisa y buena, con lo más fuerte de primero.
+     2) Si pide profundidad, ejemplos, antes/después o varias preguntas, se
+        extiende lo necesario para contestarlas bien (250-350 palabras suele
+        alcanzar; más si de verdad lo pide).
+     3) Si no dice nada, lo decide la pregunta: una pregunta puntual se
+        contesta corto; una abierta se contesta a fondo.
+     Nunca relleno: cada párrafo agrega algo que el periodista no podría haber
+     escrito solo. Párrafos cortos, tono profesional y directo, sin saludo
+     largo. Corto no es superficial y largo no es profundo: lo que manda es
+     que cada línea diga algo.
    - Cerrá SIEMPRE con esta línea de firma, copiada LITERAL, en el MISMO idioma
      del borrador:
      INGLÉS:  ${perfil.firma_en}
