@@ -18,6 +18,7 @@ export const metadata = { title: { absolute: "PR Auto-Pilot" }, robots: { index:
  */
 const VISTAS = {
   responder: "Para responder",
+  programadas: "Programadas",
   enviadas: "Contestadas",
   vencidas: "Vencidas",
   descartadas: "Descartadas",
@@ -35,6 +36,9 @@ function filtro(vista: VistaConsultas, ahora: string): string {
   switch (vista) {
     case "responder":
       return `and(estado.eq.pendiente,or(score.gte.40,score.is.null),${aTiempo})`;
+    case "programadas":
+      // En cola de envío automático: salen solas al vencer la ventana de veto.
+      return "estado.eq.aprobada";
     case "enviadas":
       return "estado.eq.enviada";
     case "vencidas":
@@ -72,15 +76,17 @@ export default async function PrAutopilotPage({
   // tarjeta de "respuestas enviadas" leía un contador que nadie sumaba.
   const contar = async (f: string) =>
     (await sb.from("pr_queries").select("id", { count: "exact", head: true }).or(f)).count ?? 0;
-  const [nResponder, nEnviadas, nVencidas, nDescartadas, nMenciones] = await Promise.all([
+  const [nResponder, nProgramadas, nEnviadas, nVencidas, nDescartadas, nMenciones] = await Promise.all([
     contar(filtro("responder", ahora)),
+    contar(filtro("programadas", ahora)),
     contar(filtro("enviadas", ahora)),
     contar(filtro("vencidas", ahora)),
     contar(filtro("descartadas", ahora)),
     contar("mencion_url.not.is.null"),
   ]);
   const cuantas: Record<VistaConsultas, number> = {
-    responder: nResponder, enviadas: nEnviadas, vencidas: nVencidas, descartadas: nDescartadas,
+    responder: nResponder, programadas: nProgramadas, enviadas: nEnviadas,
+    vencidas: nVencidas, descartadas: nDescartadas,
   };
 
   const { data: stats } = await sb

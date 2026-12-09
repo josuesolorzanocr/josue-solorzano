@@ -143,7 +143,7 @@ export default function PanelQueries({
     }
   }
 
-  async function actuar(q: PrQuery, accion: "enviar" | "marcar" | "rechazar") {
+  async function actuar(q: PrQuery, accion: "enviar" | "marcar" | "rechazar" | "detener") {
     if (accion === "enviar" && !window.confirm(`¿Enviar la respuesta a ${destinatario}? No se puede deshacer.`)) return;
     setOcupado(true); setError("");
     try {
@@ -232,6 +232,24 @@ export default function PanelQueries({
                   <p className="mt-1 text-xs text-emerald-400" suppressHydrationWarning>
                     {q.enviada_a ? `Enviada a ${q.enviada_a}` : "Contestada en la plataforma"}
                     {q.enviada_en ? ` · ${new Date(q.enviada_en).toLocaleString("es-CR", { timeZone: "America/Costa_Rica" })}` : ""}
+                  </p>
+                )}
+                {q.estado === "aprobada" && (
+                  <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-amber-300">
+                    <span>
+                      Programada para salir sola
+                      {q.aprobada_en ? ` (avisada ${new Date(q.aprobada_en).toLocaleString("es-CR", { timeZone: "America/Costa_Rica" })})` : ""}
+                      {q.enviada_a || q.responder_a ? ` a ${q.enviada_a || q.responder_a}` : ""}
+                    </span>
+                    {puedeAprobar && (
+                      <button
+                        onClick={() => actuar(q, "detener")}
+                        disabled={ocupado}
+                        className="rounded border border-amber-600 px-2 py-0.5 text-xs hover:bg-amber-950 disabled:opacity-40"
+                      >
+                        Detener
+                      </button>
+                    )}
                   </p>
                 )}
                 {q.estado === "enviada" && q.enviada_a && (

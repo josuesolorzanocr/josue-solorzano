@@ -4,7 +4,9 @@ import { prSupabase } from "@/lib/pr/supabase";
 import { evaluarCorreo, DONDE_SE_CONTESTA } from "@/lib/pr/scoring";
 import { perfilVigente, type Perfil } from "@/lib/pr/perfil";
 import { bloqueDeConsulta } from "@/lib/pr/boletin";
-import { avisarConsultasBuenas, avisarFallo } from "@/lib/pr/aviso";
+import { avisarConsultasBuenas, avisarFallo, avisarProgramada } from "@/lib/pr/aviso";
+import { decidirAutoenvio, AUTOENVIO_ENCENDIDO, VENTANA_MINUTOS } from "@/lib/pr/autoenvio";
+import { aEspanol } from "@/lib/pr/traduccion";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -161,7 +163,7 @@ export async function POST(request: Request) {
   // reintento le volvía a pagar a Claude. Ahora la repetida se salta.
   const { data, error } = await sb.from("pr_queries")
     .upsert(filas, { onConflict: "email_hash", ignoreDuplicates: true })
-    .select("id,score,plataforma,medio,titulo,asunto,deadline");
+    .select("id,score,plataforma,medio,titulo,asunto,deadline,sin_ia,responder_a,draft,draft_es");
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
@@ -170,6 +172,42 @@ export async function POST(request: Request) {
   for (const f of data) {
     await sb.rpc("pr_stats_sumar", { p_fecha: hoy, p_user: userId, p_score: f.score })
             .then(() => {}, () => {});
+  }
+
+  // ENVÍO AUTOMÁTICO: lo que cumple TODAS las reglas queda programado con una
+  // ventana para que Josué lo frene. Lo que no cumple, espera en el tablero.
+  // Ver src/lib/pr/autoenvio.ts: cada regla está escrita y cada rechazo queda
+  // con su motivo, porque nada puede pasar en silencio.
+  const programadas: { id: string; motivo: string }[] = [];
+  if (AUTOENVIO_ENCENDIDO) {
+    const desdeHoy = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const desdeSemana = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const [{ count: enviadasHoy }, { data: recientes }] = await Promise.all([
+      sb.from("pr_queries").select("id", { count: "exact", head: true })
+        .eq("estado", "enviada").gte("enviada_en", desdeHoy),
+      sb.from("pr_queries").select("medio").eq("estado", "enviada").gte("enviada_en", desdeSemana),
+    ]);
+    const mediosRecientes = (recientes ?? []).map((r) => String(r.medio || "")).filter(Boolean);
+
+    for (const f of data) {
+      const decision = decidirAutoenvio(f, { enviadasHoy: enviadasHoy ?? 0, mediosRecientes });
+      if (!decision.enviar) continue;
+      try {
+        // El aviso va en español: él tiene que poder leer lo que sale con su nombre.
+        const textoEs = f.draft_es || (f.draft ? await aEspanol(f.draft, perfil) : "");
+        const ahora = new Date().toISOString();
+        await sb.from("pr_queries")
+          .update({ estado: "aprobada", aprobada_en: ahora, draft_es: textoEs || null })
+          .eq("id", f.id).eq("estado", "pendiente");
+        await avisarProgramada({
+          medio: f.medio, plataforma, titulo: f.titulo, para: String(f.responder_a),
+          textoEs: textoEs || String(f.draft || ""), minutos: VENTANA_MINUTOS,
+        });
+        programadas.push({ id: f.id, motivo: decision.motivo });
+      } catch (e) {
+        console.error("No se pudo programar el envío:", e);
+      }
+    }
   }
 
   // Aviso al teléfono sólo por las consultas que ENTRARON ahora (las repetidas
@@ -186,6 +224,7 @@ export async function POST(request: Request) {
     ok: true,
     consultas: data.length,
     avisos,
+    programadas: programadas.length,
     scores: data.map((d) => d.score),
     relevantes: data.filter((d) => (d.score ?? 0) >= 70).length,
   });

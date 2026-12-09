@@ -100,3 +100,45 @@ export async function avisarFallo(motivo: string, yaAvisado: boolean): Promise<s
   ]);
   return resultados.filter((r): r is string => r !== null);
 }
+
+/**
+ * Aviso de que una respuesta va a salir sola, con la ventana para detenerla.
+ * Va en español: Josué tiene que poder leer lo que va a salir con su nombre.
+ */
+export async function avisarProgramada(d: {
+  medio: string | null; plataforma: string; titulo: string | null;
+  para: string; textoEs: string; minutos: number;
+}): Promise<string[]> {
+  const texto = `🤖 Voy a enviar esta respuesta en ${d.minutos} minutos.\n\n`
+    + `${[d.plataforma, d.medio].filter(Boolean).join(" · ")}\n`
+    + `${(d.titulo || "").slice(0, 160)}\nA: ${d.para}\n\n`
+    + `— — —\n${d.textoEs.slice(0, 2500)}\n— — —\n\n`
+    + `Si NO quiere que salga, responda: parar\n${PANEL}`;
+  const r = await Promise.all([
+    porTelegram(texto).catch((e) => `telegram falló (${e instanceof Error ? e.message : String(e)})`),
+    porWhatsapp(texto).catch((e) => `whatsapp falló (${e instanceof Error ? e.message : String(e)})`),
+  ]);
+  return r.filter((x): x is string => x !== null);
+}
+
+/** Aviso de que ya salió: el registro de lo que se hizo en su nombre. */
+export async function avisarEnviadaSola(d: {
+  medio: string | null; plataforma: string; para: string; titulo: string | null;
+}): Promise<string[]> {
+  const texto = `✅ Enviada sola a ${[d.plataforma, d.medio].filter(Boolean).join(" · ")}\n`
+    + `${(d.titulo || "").slice(0, 160)}\nA: ${d.para}\n\n${PANEL}`;
+  const r = await Promise.all([
+    porTelegram(texto).catch(() => "telegram falló"),
+    porWhatsapp(texto).catch(() => "whatsapp falló"),
+  ]);
+  return r.filter((x): x is string => x !== null);
+}
+
+/** Confirmación de que se frenó lo que estaba programado. */
+export async function avisarFrenada(cuantas: number): Promise<string[]> {
+  const texto = cuantas
+    ? `🛑 Frenado. ${cuantas} respuesta(s) no se envían y quedan esperándolo en el tablero.\n${PANEL}`
+    : `No había nada programado para enviar.\n${PANEL}`;
+  const r = await Promise.all([porTelegram(texto).catch(() => null), porWhatsapp(texto).catch(() => null)]);
+  return r.filter((x): x is string => x !== null);
+}

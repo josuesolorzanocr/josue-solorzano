@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 const BUZON = process.env.PR_BUZON || "pr@josuesolorzano.com";
 const REMITENTE = process.env.PR_REMITENTE || `Josué Solórzano <${BUZON}>`;
 
-type Accion = "enviar" | "marcar" | "rechazar";
+type Accion = "enviar" | "marcar" | "rechazar" | "detener";
 
 export async function POST(request: Request) {
   const user = await sesionActual();
@@ -34,6 +34,12 @@ export async function POST(request: Request) {
 
   const sb = prSupabase();
   const ahora = new Date().toISOString();
+
+  // Detener un envío automático: vuelve a la cola de revisión, no se descarta.
+  if (accion === "detener") {
+    await sb.from("pr_queries").update({ estado: "pendiente" }).eq("id", id).eq("estado", "aprobada");
+    return NextResponse.json({ ok: true, estado: "pendiente" });
+  }
 
   if (accion === "rechazar") {
     await sb.from("pr_queries").update({
