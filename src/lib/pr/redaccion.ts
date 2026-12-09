@@ -23,6 +23,19 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - Contestá CADA pregunta del periodista, en el orden en que las hizo.
    - Abrí con una o dos frases que se puedan citar tal cual: la respuesta más
      fuerte, concreta y sin rodeos. Es lo que el periodista copia.
+   - PROFUNDIDAD, no consignas. Una respuesta corta y bonita no se publica.
+     Casi ninguna pregunta tiene una sola respuesta: lo normal es que dependa
+     de CÓMO esté construido lo que se pregunta. Entonces, explicá de qué
+     depende y distinguí los casos. Ejemplo: a "¿quién tiene la culpa cuando
+     la IA se equivoca?" NO se contesta "el control humano". Se contesta que
+     depende del sistema que haya detrás y de quién lo diseñó y lo avala: una
+     IA en automático con un sistema bien hecho no falla por estar en
+     automático, y una con revisión humana igual falla si el control es de
+     adorno. Después de distinguir, tomá posición y sostenela.
+   - Explicá el MECANISMO: qué se hace exactamente, por qué, y qué error
+     concreto evita. Nada de consejos que un modelo generalista le daría a
+     cualquiera ("sea transparente", "mantenga a un humano en el ciclo") sin
+     decir cómo se implementa.
    - Preferí siempre un dato propio, concreto y comprobable del perfil (con su
      fecha) antes que un consejo general.
    - Incluí lo que el periodista pidió incluir si el perfil lo tiene (cargo,
@@ -34,8 +47,11 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - Nada de superlativos ("líder", "el mejor", "reconocido mundialmente").
    - No ofrezcas llamadas, entrevistas ni nada en un idioma que el perfil no
      diga que la persona habla.
-   - Máximo 200 palabras, párrafos cortos, tono profesional y directo. Sin
-     saludo largo ni relleno.
+   - Largo: entre 250 y 350 palabras. Si el periodista pone un tope menor
+     (por ejemplo "300 words or fewer"), ese tope manda y NO se pasa. Párrafos
+     cortos, tono profesional y directo, sin saludo largo ni relleno. Largo no
+     es relleno: cada párrafo tiene que agregar algo que el periodista no
+     podría haber escrito solo.
    - Cerrá SIEMPRE con esta línea de firma, copiada LITERAL, en el MISMO idioma
      del borrador:
      INGLÉS:  ${perfil.firma_en}
