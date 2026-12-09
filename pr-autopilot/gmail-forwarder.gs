@@ -30,6 +30,7 @@
 
 var CONFIG = {
   WEBHOOK_URL: "https://www.josuesolorzano.com/api/pr-autopilot/webhook",
+  COLA_URL: "https://www.josuesolorzano.com/api/pr-autopilot/cola",
   ETIQUETA_ENTRADA: "PR-AutoPilot",
   ETIQUETA_LISTO: "PR-AutoPilot-enviado",
   USER_ID: "",            // opcional, solo si hay varias personas usando el tablero
@@ -135,10 +136,10 @@ function revisarCorreos_() {
       var carga = {
         plataforma: plataformaDe_(msg.getFrom()),
         asunto: msg.getSubject(),
-        // 120.000 y no 20.000: un boletín de HARO con 23 consultas pasa los 20.000 y
-        // las últimas llegaban SIN su ficha — sin correo, sin fecha límite y sin el
+        // 120.000 y no 20.000: un boletin de HARO con 23 consultas pasa los 20.000 y
+        // las ultimas llegaban SIN su ficha: sin correo, sin fecha limite y sin el
         // aviso de "No AI Pitches Considered" (visto el 2026-09-21, consulta 23 de
-        // Nonfiction Authors Association). Se perdía justo la letra menuda.
+        // Nonfiction Authors Association). Se perdia justo la letra menuda.
         cuerpo: msg.getPlainBody().slice(0, 120000),
         periodista: msg.getFrom(),
         user_id: CONFIG.USER_ID || null
@@ -173,6 +174,35 @@ function revisarCorreos_() {
   Logger.log("Enviados: " + enviados + " - Fallidos: " + fallidos +
              " - Hilos para la proxima corrida: " + pendientes +
              " - Segundos: " + Math.round((Date.now() - inicio) / 1000));
+
+  tocarLaCola_();
+}
+
+/**
+ * Le da cuerda a la cola de envio automatico.
+ *
+ * El sitio guarda las respuestas programadas y las manda cuando se vence la
+ * ventana para frenarlas. Alguien tiene que tocar esa puerta cada pocos
+ * minutos: en el plan gratis de Vercel los cron solo corren una vez al dia,
+ * y este disparador ya corre cada 5 minutos.
+ *
+ * Si falla, no pasa nada: se reintenta en la proxima corrida.
+ */
+function tocarLaCola_() {
+  try {
+    var r = UrlFetchApp.fetch(CONFIG.COLA_URL, {
+      method: "post",
+      contentType: "application/json",
+      headers: { "x-webhook-secret": secreto_() },
+      payload: "{}",
+      muteHttpExceptions: true
+    });
+    if (r.getResponseCode() !== 200) {
+      Logger.log("Cola respondio " + r.getResponseCode() + ": " + r.getContentText());
+    }
+  } catch (e) {
+    Logger.log("No se pudo tocar la cola: " + e);
+  }
 }
 
 /** Corra esto UNA vez a mano: autoriza permisos y comprueba la tuberia. */
