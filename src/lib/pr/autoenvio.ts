@@ -21,8 +21,14 @@ export const VENTANA_MINUTOS = Number(process.env.PR_AUTOENVIO_VENTANA || 60);
 /** Nota mínima para que salga sola. Por debajo, espera a que él la lea. */
 export const NOTA_MINIMA = Number(process.env.PR_AUTOENVIO_MINIMO || 70);
 
-/** Tope diario: si algo se descompone, que no mande veinte respuestas. */
-export const MAXIMO_POR_DIA = Number(process.env.PR_AUTOENVIO_MAXIMO_DIA || 3);
+/**
+ * NO es una cuota: es un fusible. Josué (2026-12-10): "si se pueden contestar
+ * las que sean, porque cumplen con nota y con el tema, se contestan más; que
+ * no nos vayan a restringir, nada más". Lo que manda son los límites de cada
+ * plataforma, no un número nuestro. Esto sólo existe para que un error no
+ * dispare cincuenta respuestas en una noche.
+ */
+export const FUSIBLE_DIARIO = Number(process.env.PR_AUTOENVIO_MAXIMO_DIA || 15);
 
 /** Margen mínimo antes del cierre: la ventana de veto tiene que caber. */
 const MARGEN_MINIMO_MS = (VENTANA_MINUTOS + 30) * 60 * 1000;
@@ -74,14 +80,17 @@ export interface Decision {
  * ¿Esta respuesta puede salir sola? Cada `return` es una regla, en orden de
  * lo que más daño hace primero.
  */
-export function decidirAutoenvio(q: Candidata, opciones: { enviadasHoy: number; mediosRecientes: string[] }): Decision {
+export function decidirAutoenvio(q: Candidata, opciones: { enviadasHoy: number; mediosRecientes?: string[] }): Decision {
   if (!AUTOENVIO_ENCENDIDO) return { enviar: false, motivo: "El envío automático está apagado." };
 
   if (q.sin_ia) {
     return { enviar: false, motivo: "El periodista no acepta respuestas escritas con IA: la escribe Josué." };
   }
   if (!esCorreo(String(q.responder_a || ""))) {
-    return { enviar: false, motivo: "Se contesta dentro de la plataforma y gasta cupo: lo hace Josué a mano." };
+    // No es que esté prohibida: es que hay que pegarla DENTRO de la plataforma,
+    // y eso no se puede hacer por correo. Se avisa para pegarla a mano (Josué
+    // autorizó que la IA lo haga con su sesión abierta, 2026-12-10).
+    return { enviar: false, motivo: "Se contesta dentro de la plataforma: hay que pegarla allá, no sale por correo." };
   }
   if ((q.score ?? 0) < NOTA_MINIMA) {
     return { enviar: false, motivo: `Nota ${q.score ?? 0}: por debajo de ${NOTA_MINIMA}, la revisa Josué.` };
@@ -113,11 +122,10 @@ export function decidirAutoenvio(q: Candidata, opciones: { enviadasHoy: number; 
     if (t.patron.test(texto)) return { enviar: false, motivo: `Menciona algo que no se cuenta (${t.nombre}).` };
   }
 
-  if (opciones.enviadasHoy >= MAXIMO_POR_DIA) {
-    return { enviar: false, motivo: `Ya salieron ${opciones.enviadasHoy} respuestas automáticas hoy (tope ${MAXIMO_POR_DIA}).` };
-  }
-  if (q.medio && opciones.mediosRecientes.some((m) => m.toLowerCase() === q.medio!.toLowerCase())) {
-    return { enviar: false, motivo: `Ya se le contestó a ${q.medio} esta semana: dos pitches seguidos al mismo medio restan.` };
+  // Escribirle dos veces al mismo medio está permitido: si la consulta es buena
+  // y la plataforma no lo restringe, se contesta (regla de Josué, 2026-12-10).
+  if (opciones.enviadasHoy >= FUSIBLE_DIARIO) {
+    return { enviar: false, motivo: `Fusible: ${opciones.enviadasHoy} respuestas en 24 h. Se detiene por si algo se descompuso; revise y vuelva a soltarlo.` };
   }
 
   return { enviar: true, motivo: `Cumple todas las reglas. Sale en ${VENTANA_MINUTOS} minutos salvo que usted diga «parar».` };
