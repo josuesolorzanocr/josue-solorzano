@@ -100,15 +100,42 @@ export function checklistValido(v: unknown): ItemChecklist[] {
 }
 
 /** Saca JSON de la respuesta del modelo aunque venga con cercas de código. */
+/**
+ * Un salto de línea de verdad dentro de una cadena JSON la rompe: JSON exige
+ * \\n escapado. El modelo lo manda crudo de vez en cuando y el borrador se
+ * perdía entero ("Bad control character in string literal", visto el
+ * 2026-12-10 con Digital IT News). Aquí se escapan los caracteres de control
+ * que estén DENTRO de una cadena, sin tocar el formato del JSON.
+ */
+function escaparSaltosEnCadenas(json: string): string {
+  let dentro = false, escapado = false, salida = "";
+  for (const c of json) {
+    if (escapado) { salida += c; escapado = false; continue; }
+    if (c === "\\") { salida += c; escapado = true; continue; }
+    if (c === '"') { dentro = !dentro; salida += c; continue; }
+    if (dentro && c < " ") {
+      salida += c === "\n" ? "\\n" : c === "\r" ? "\\r" : c === "\t" ? "\\t" : "";
+      continue;
+    }
+    salida += c;
+  }
+  return salida;
+}
+
 export function parsearJson(texto: string): unknown {
   const limpio = texto.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
-  try {
-    return JSON.parse(limpio);
-  } catch {
-    const m = limpio.match(/[[{][\s\S]*[\]}]/);
-    if (!m) throw new Error("El modelo no devolvió JSON: " + texto.slice(0, 300));
-    return JSON.parse(m[0]);
+  const intentos = [limpio, escaparSaltosEnCadenas(limpio)];
+  for (const intento of intentos) {
+    try {
+      return JSON.parse(intento);
+    } catch {
+      const m = intento.match(/[[{][\s\S]*[\]}]/);
+      if (m) {
+        try { return JSON.parse(m[0]); } catch { /* se prueba el siguiente */ }
+      }
+    }
   }
+  throw new Error("El modelo no devolvió JSON: " + texto.slice(0, 300));
 }
 
 /**
