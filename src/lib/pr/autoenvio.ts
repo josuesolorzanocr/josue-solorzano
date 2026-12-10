@@ -57,6 +57,10 @@ const TEMAS_VETADOS: { nombre: string; patron: RegExp }[] = [
 const NO_SE_MENCIONA: { nombre: string; patron: RegExp }[] = [
   { nombre: "que la respuesta se prepara con IA o cómo funciona su sistema de prensa", patron: /\b(journalist quer\w*|consultas de periodistas|pitch system|sistema de (relaciones p[uú]blicas|prensa)|HARO|Qwoted|Connectively|Source of Sources)\b/i },
   { nombre: "que no escribe inglés o que el texto va traducido", patron: /\b(traduc\w*|translat\w*|my native language|no escribo en ingl[eé]s)\b/i },
+  // Josué lo decidió el 2026-12-10: NO se cuenta que auditó su sitio y su
+  // LinkedIn y quitó lo que no podía comprobar. Es cierto, pero obliga a
+  // admitir que estuvo publicado, y él prefiere que no.
+  { nombre: "que quitó de su sitio o LinkedIn afirmaciones que no podía comprobar", patron: /(claims? I (couldn't|could not) (prove|back)|deleted (every|all) claim|removed .{0,30}(claims?|statements?) .{0,20}(prove|verify)|quit[eé] .{0,30}(afirmaciones|claims)|borr[eé] .{0,30}(afirmaciones|lo que no pod))/i },
 ];
 
 export interface Candidata {
