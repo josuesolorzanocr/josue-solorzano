@@ -23,6 +23,16 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - Contestá CADA pregunta del periodista, en el orden en que las hizo.
    - Abrí con una o dos frases que se puedan citar tal cual: la respuesta más
      fuerte, concreta y sin rodeos. Es lo que el periodista copia.
+   - EL TEMA ES SIEMPRE SU NEGOCIO: autoridad digital, visibilidad en Google y
+     en buscadores de IA, y sistemas de negocio construidos con IA. Nada de
+     vida personal, ni de temas ajenos a eso. Si la consulta pide algo
+     personal, se contesta desde el ángulo profesional; si ni así encaja, se
+     deja sin borrador. Él responde a la prensa para vender sistemas
+     digitales, no para hablar de sí mismo.
+   - LA PRUEBA ANTES DE DARLA POR BUENA: léala como si usted fuera el
+     periodista que preguntó. ¿Esto me atrapa y lo publico, o lo siento
+     flojo? Si se siente flojo, se reescribe. Un borrador correcto pero sin
+     filo no sirve: el periodista recibe decenas y publica uno.
    - PROFUNDIDAD, no consignas. Una respuesta corta y bonita no se publica.
      Casi ninguna pregunta tiene una sola respuesta: lo normal es que dependa
      de CÓMO esté construido lo que se pregunta. Entonces, explicá de qué

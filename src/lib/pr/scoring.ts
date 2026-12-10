@@ -147,6 +147,11 @@ a) SCORE de 0 a 100: qué tan bien encaja con la experiencia REAL de esta person
    honestidad. 20-49 = lejano. 0-19 = no tiene nada que ver.
    Castigá el score si responder exigiría inventar credenciales, cifras o
    experiencia que el perfil no respalda.
+   Castigá también si la consulta NO es sobre autoridad digital, visibilidad en
+   buscadores de IA, SEO/GEO o sistemas de negocio construidos con IA, aunque
+   esta persona pudiera opinar: contesta a la prensa para vender sistemas
+   digitales, no para figurar. Una consulta sobre su vida personal, su carrera
+   anterior o un tema ajeno va por debajo de 40 aunque pudiera responderla.
 
 NO escribas borradores en este paso: sólo extraé y calificá. Los borradores
 se escriben después, uno por uno, sólo para las consultas que valen la pena.
