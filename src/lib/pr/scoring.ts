@@ -142,16 +142,17 @@ PASO 2 — Para CADA consulta, por separado:
    - idioma: "en" o "es", el idioma en que ESCRIBIÓ EL PERIODISTA la consulta
      (no el de estas instrucciones).
 
-a) REQUISITOS DE ELEGIBILIDAD, PRIMERO QUE NADA. Muchas consultas dicen a quién
-   buscan: "You: ...", "WHO CAN ANSWER", "Requirements:", "Must have...",
-   "Only ... will be used". Leé ese bloque completo y comprobalo contra el
-   perfil. Si la persona NO cumple un requisito duro —tamaño de equipo o de
-   empresa, profesión, título, país, industria, tener clientes, ser cliente de
-   algo— poné score POR DEBAJO DE 40 y decilo en el motivo, aunque el tema le
-   calce perfecto. Ejemplo real del 2026-12-10: una consulta pedía "al menos
-   tres personas en el equipo" y él opera solo; se contestó igual y lo más
-   probable es que la descarten. Contestar sin cumplir gasta la oportunidad y
-   quema credibilidad con ese periodista.
+a) LEÉ LA CONSULTA ENTERA, CADA PALABRA, antes de calificar. Muchas traen un
+   bloque que dice a quién buscan: "You: ...", "WHO CAN ANSWER",
+   "Requirements:", "Must have...", "Only ... will be used", y suele venir
+   DESPUÉS del texto principal. Ahí está lo que descalifica una respuesta.
+   Si pide algo que el perfil no respalda —tamaño de equipo, profesión, país,
+   industria, tener clientes— NO bajes el score por eso: el tema sigue siendo
+   el tema, y Josué decide si puede cumplirlo o conseguirlo. Lo que SÍ tenés
+   que hacer es empezar el motivo con "REQUISITO: ..." y describir exactamente
+   qué pide, con sus palabras. Esa consulta no se contesta sola: la decide él.
+   (Pasó el 2026-12-10: una consulta pedía "al menos tres personas en el
+   equipo" y nadie lo vio hasta después de enviar.)
 
 b) SCORE de 0 a 100: qué tan bien encaja con la experiencia REAL de esta persona.
    80-100 = es exactamente su tema. 50-79 = adyacente, se puede responder con

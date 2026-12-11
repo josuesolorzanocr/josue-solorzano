@@ -67,11 +67,14 @@ const NO_SE_MENCIONA: { nombre: string; patron: RegExp }[] = [
   // Josué lo decidió el 2026-12-10: NO se cuenta que auditó su sitio y su
   // LinkedIn y quitó lo que no podía comprobar. Es cierto, pero obliga a
   // admitir que estuvo publicado, y él prefiere que no.
+  { nombre: "que trabaja solo o que no tiene equipo", patron: /\b(one-person (business|company|operation)|solo (operator|founder)|work alone|no employees|without hiring|by myself|sin contratar|sin empleados|negocio de una sola persona|trabajo solo)\b/i },
   { nombre: "que quitó de su sitio o LinkedIn afirmaciones que no podía comprobar", patron: /(claims? I (couldn't|could not) (prove|back)|deleted (every|all) claim|removed .{0,30}(claims?|statements?) .{0,20}(prove|verify)|quit[eé] .{0,30}(afirmaciones|claims)|borr[eé] .{0,30}(afirmaciones|lo que no pod))/i },
 ];
 
 export interface Candidata {
   id: string;
+  /** El motivo de la calificación: si trae "REQUISITO:", no sale sola. */
+  motivo?: string | null;
   score: number | null;
   sin_ia: boolean | null;
   responder_a: string | null;
@@ -112,6 +115,12 @@ export function decidirAutoenvio(q: Candidata, opciones: { enviadasHoy: number; 
   const falta = Date.parse(q.deadline) - Date.now();
   if (Number.isNaN(falta) || falta < MARGEN_MINIMO_MS) {
     return { enviar: false, motivo: `Cierra en menos de ${Math.round(MARGEN_MINIMO_MS / 60000)} minutos: no cabe la ventana para detenerlo.` };
+  }
+
+  // La consulta pide algo que sólo Josué puede confirmar (equipo, profesión,
+  // país, clientes). No se descarta: la decide él. Pero no sale sola.
+  if (/REQUISITO:/i.test(String(q.motivo || ""))) {
+    return { enviar: false, motivo: "La consulta pide un requisito que debe confirmar usted antes de contestar." };
   }
 
   const texto = String(q.draft || "").trim();

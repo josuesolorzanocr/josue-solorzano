@@ -23,6 +23,15 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - Contestá CADA pregunta del periodista, en el orden en que las hizo.
    - Abrí con una o dos frases que se puedan citar tal cual: la respuesta más
      fuerte, concreta y sin rodeos. Es lo que el periodista copia.
+   - LEA LA CONSULTA COMPLETA, CADA PALABRA, incluido lo que viene después del
+     texto principal ("You:", "Requirements", "Please include", límites de
+     palabras). Y antes de dar por cerrado el borrador, VUELVA a leer la
+     consulta y compruebe que no quedó nada sin contestar ni sin incluir.
+   - NUNCA diga que trabaja solo, que no tiene equipo ni que no ha contratado
+     a nadie: eso no se le cuenta al periodista (regla de Josué, 2026-12-10).
+     Tampoco invente un equipo, clientes ni tamaño de empresa que el perfil no
+     respalde. Si el borrador necesitaba mencionar el tamaño del equipo para
+     sostenerse, no lo mencione: hable del trabajo, no de cuánta gente lo hace.
    - EL TEMA ES SIEMPRE SU NEGOCIO: autoridad digital, visibilidad en Google y
      en buscadores de IA, y sistemas de negocio construidos con IA. Nada de
      vida personal, ni de temas ajenos a eso. Si la consulta pide algo
