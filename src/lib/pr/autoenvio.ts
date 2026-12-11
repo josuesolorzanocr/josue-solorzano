@@ -18,8 +18,15 @@ export const AUTOENVIO_ENCENDIDO = process.env.PR_AUTOENVIO === "1";
 /** Minutos entre el aviso y el envío. Es la ventana para decir «parar». */
 export const VENTANA_MINUTOS = Number(process.env.PR_AUTOENVIO_VENTANA || 60);
 
-/** Nota mínima para que salga sola. Por debajo, espera a que él la lea. */
-export const NOTA_MINIMA = Number(process.env.PR_AUTOENVIO_MINIMO || 70);
+/**
+ * Nota mínima para que salga sola. Bajada de 70 a 55 el 2026-12-10, a pedido
+ * de Josué: con 70 pasaban unas 5 al mes y él quiere más posibilidades de
+ * publicación. Se puede bajar porque desde el 2026-12-09 la calificación
+ * manda por debajo de 40 todo lo que no sea autoridad digital, SEO/GEO o
+ * sistemas con IA: lo que queda entre 55 y 69 es de su tema, sólo que con
+ * menos calce. Los frenos de hechos verificados y temas vetados siguen igual.
+ */
+export const NOTA_MINIMA = Number(process.env.PR_AUTOENVIO_MINIMO || 55);
 
 /**
  * NO es una cuota: es un fusible. Josué (2026-12-10): "si se pueden contestar
