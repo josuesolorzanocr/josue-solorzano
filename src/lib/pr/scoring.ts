@@ -142,7 +142,18 @@ PASO 2 — Para CADA consulta, por separado:
    - idioma: "en" o "es", el idioma en que ESCRIBIÓ EL PERIODISTA la consulta
      (no el de estas instrucciones).
 
-a) SCORE de 0 a 100: qué tan bien encaja con la experiencia REAL de esta persona.
+a) REQUISITOS DE ELEGIBILIDAD, PRIMERO QUE NADA. Muchas consultas dicen a quién
+   buscan: "You: ...", "WHO CAN ANSWER", "Requirements:", "Must have...",
+   "Only ... will be used". Leé ese bloque completo y comprobalo contra el
+   perfil. Si la persona NO cumple un requisito duro —tamaño de equipo o de
+   empresa, profesión, título, país, industria, tener clientes, ser cliente de
+   algo— poné score POR DEBAJO DE 40 y decilo en el motivo, aunque el tema le
+   calce perfecto. Ejemplo real del 2026-12-10: una consulta pedía "al menos
+   tres personas en el equipo" y él opera solo; se contestó igual y lo más
+   probable es que la descarten. Contestar sin cumplir gasta la oportunidad y
+   quema credibilidad con ese periodista.
+
+b) SCORE de 0 a 100: qué tan bien encaja con la experiencia REAL de esta persona.
    80-100 = es exactamente su tema. 50-79 = adyacente, se puede responder con
    honestidad. 20-49 = lejano. 0-19 = no tiene nada que ver.
    Castigá el score si responder exigiría inventar credenciales, cifras o
