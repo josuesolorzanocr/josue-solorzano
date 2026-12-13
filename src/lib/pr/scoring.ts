@@ -1,5 +1,12 @@
 import type { Perfil } from "./perfil";
 import { anthropic, MODELO, textoDe } from "./claude";
+
+/**
+ * Qué modelo califica. Separado del que redacta: calificar es leer y
+ * clasificar (barato), redactar es escribir con criterio (caro pero son
+ * pocas). Se cambia con PR_MODELO_CALIFICACION sin tocar el código.
+ */
+const MODELO_CALIFICACION = process.env.PR_MODELO_CALIFICACION || MODELO;
 import { redactarUna, parsearJson, type ItemChecklist } from "./redaccion";
 import { bloqueDeConsulta } from "./boletin";
 
@@ -147,8 +154,12 @@ a) LEÉ LA CONSULTA ENTERA, CADA PALABRA, antes de calificar. Muchas traen un
    "Requirements:", "Must have...", "Only ... will be used", y suele venir
    DESPUÉS del texto principal. Ahí está lo que descalifica una respuesta.
    Si pide algo que el perfil no respalda —tamaño de equipo, profesión, país,
-   industria, tener clientes— NO bajes el score por eso: el tema sigue siendo
-   el tema, y Josué decide si puede cumplirlo o conseguirlo. Lo que SÍ tenés
+   industria, tener clientes— NO bajes el score por eso. REGLA DURA: el score
+   mide SOLO qué tan bien encaja el TEMA con su experiencia. Un requisito de
+   elegibilidad NO toca el score, nunca, ni un punto. Si el tema le calza
+   perfecto y además pide diez empleados, el score sigue siendo alto (80-100)
+   y el requisito va SÓLO en el motivo. Josué decide si lo cumple o lo
+   consigue; si vos bajás la nota, él nunca se entera de la oportunidad. Lo que SÍ tenés
    que hacer es empezar el motivo con "REQUISITO: ..." y describir exactamente
    qué pide, con sus palabras. Esa consulta no se contesta sola: la decide él.
    (Pasó el 2026-12-10: una consulta pedía "al menos tres personas en el
@@ -180,9 +191,14 @@ Devolvé SOLO un arreglo JSON válido, sin texto alrededor y sin bloques de cód
   "score":<número>,
   "motivo":"<una frase>"}]`;
 
+  // El paso de calificar es extracción y clasificación: no necesita que el
+  // modelo razone, y ese razonamiento se cobra como salida (lo caro). Medido
+  // el 2026-12-13: con razonamiento $0.067 por correo, sin razonamiento
+  // $0.048, y con Haiku 5.5 $0.0024 — y sin razonar extrajo MÁS requisitos.
   const r = await anthropic().messages.create({
-    model: MODELO,
+    model: MODELO_CALIFICACION,
     max_tokens: MAX_TOKENS,
+    thinking: { type: "disabled" },
     messages: [{ role: "user", content: prompt }],
   });
 

@@ -181,10 +181,13 @@ Devolvé SOLO un objeto JSON válido, sin texto alrededor y sin bloques de códi
 {"draft":"<el texto>","checklist":[{"pide":"<...>","cumple":<true o false>}]}`;
 
   const r = await anthropic().messages.create({
-    model: MODELO,
+    model: process.env.PR_MODELO_REDACCION || MODELO,
     // El modelo razona antes de escribir y ese razonamiento cuenta dentro del
     // tope: con 3000 podía comerse el borrador (ver traduccion.ts, 2026-09-19).
     max_tokens: 12000,
+    // Redactar SÍ se beneficia del razonamiento (es criterio, no extracción),
+    // pero se puede apagar para medir qué cuesta y qué se pierde.
+    ...(process.env.PR_REDACCION_SIN_RAZONAR === "1" ? { thinking: { type: "disabled" as const } } : {}),
     messages: [{ role: "user", content: prompt }],
   });
   if (r.stop_reason === "max_tokens") throw new Error("El borrador se cortó a la mitad.");
