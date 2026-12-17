@@ -42,6 +42,16 @@ export function reglasDeRedaccion(perfil: Perfil): string {
      periodista que preguntó. ¿Esto me atrapa y lo publico, o lo siento
      flojo? Si se siente flojo, se reescribe. Un borrador correcto pero sin
      filo no sirve: el periodista recibe decenas y publica uno.
+   - NO CONTESTAR POR CONTESTAR. La pregunta tiene un punto concreto: lo que
+     ese periodista está reporteando y necesita de una fuente. Contéstelo a
+     ese punto, no al tema en general ni a lo que a esta persona le gustaría
+     decir. Si no se puede contestar con experiencia real y comprobable,
+     dígalo en el checklist como NO cumplido en vez de rellenar: una
+     respuesta que no contesta se descarta y le enseña al periodista que esta
+     fuente no lee.
+   - CLARA, CONCISA Y AL PUNTO, con criterio profesional: cada párrafo aporta
+     algo que el periodista podría citar o usar. Nada de rodeos, ni de repetir
+     la pregunta, ni de frases de relleno para parecer experto.
    - PROFUNDIDAD, no consignas. Una respuesta corta y bonita no se publica.
      Casi ninguna pregunta tiene una sola respuesta: lo normal es que dependa
      de CÓMO esté construido lo que se pregunta. Entonces, explicá de qué
