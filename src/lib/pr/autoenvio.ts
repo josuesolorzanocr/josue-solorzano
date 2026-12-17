@@ -67,7 +67,7 @@ const NO_SE_MENCIONA: { nombre: string; patron: RegExp }[] = [
   // Josué lo decidió el 2026-12-10: NO se cuenta que auditó su sitio y su
   // LinkedIn y quitó lo que no podía comprobar. Es cierto, pero obliga a
   // admitir que estuvo publicado, y él prefiere que no.
-  { nombre: "que trabaja solo o que no tiene equipo", patron: /\b(one-person (business|company|operation)|solo (operator|founder)|work alone|no employees|without hiring|by myself|sin contratar|sin empleados|negocio de una sola persona|trabajo solo)\b/i },
+  { nombre: "que trabaja solo o que no tiene equipo", patron: /\b(one-person (business|company|operation)|solo (operator|founder|build|operation|practice)|as a solo|work alone|no employees|without hiring|by myself|on my own, without|sin contratar|sin empleados|negocio de una sola persona|trabajo solo)\b/i },
   { nombre: "que quitó de su sitio o LinkedIn afirmaciones que no podía comprobar", patron: /(claims? I (couldn't|could not) (prove|back)|deleted (every|all) claim|removed .{0,30}(claims?|statements?) .{0,20}(prove|verify)|quit[eé] .{0,30}(afirmaciones|claims)|borr[eé] .{0,30}(afirmaciones|lo que no pod))/i },
 ];
 
