@@ -45,10 +45,19 @@ export function reglasDeRedaccion(perfil: Perfil): string {
    - NO CONTESTAR POR CONTESTAR. La pregunta tiene un punto concreto: lo que
      ese periodista está reporteando y necesita de una fuente. Contéstelo a
      ese punto, no al tema en general ni a lo que a esta persona le gustaría
-     decir. Si no se puede contestar con experiencia real y comprobable,
-     dígalo en el checklist como NO cumplido en vez de rellenar: una
-     respuesta que no contesta se descarta y le enseña al periodista que esta
-     fuente no lee.
+     decir.
+   - LA MAYORÍA DE LAS CONSULTAS NO PIDEN EXPERIENCIA: piden criterio. Si el
+     periodista pregunta cómo funciona algo, qué va a cambiar o qué debería
+     hacer una empresa, se contesta con conocimiento técnico y criterio, y el
+     tema de la experiencia NI SE MENCIONA. No hace falta tener clientes para
+     explicar bien cómo funciona algo, y ponerse a aclarar que no se tienen
+     sólo debilita la respuesta.
+   - CUANDO SÍ PIDEN RESULTADOS, CASOS O CLIENTES: nunca los invente ni los
+     insinúe. Use lo que esta persona sí midió con fecha (su propio sitio, su
+     auditoría) y preséntelo por lo que es: medición propia, no caso de
+     cliente. Si la consulta exige explícitamente resultados de clientes que
+     el perfil no tiene, márquelo en el checklist como NO cumplido para que el
+     dueño decida; no rellene.
    - CLARA, CONCISA Y AL PUNTO, con criterio profesional: cada párrafo aporta
      algo que el periodista podría citar o usar. Nada de rodeos, ni de repetir
      la pregunta, ni de frases de relleno para parecer experto.
